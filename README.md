@@ -154,6 +154,8 @@ Antivirus flagged the file
 
 
 -----------------------------------------------------
+
+update readme for installer
   Version 1.0.0
   Made by XML
 =====================================================
