@@ -1,161 +1,77 @@
-=====================================================
-  XML'S AUTO CLICKER
-  Version 1.0.0
-=====================================================
+# XML's Auto Clicker
 
-A free, lightweight auto clicker for Windows. It can click
-the left mouse button or hold a key for you, at any interval
-you choose, and you can start and stop it with a global
-hotkey from any window.
+A lightweight Windows auto clicker for automating repeated mouse clicks. Set your
+interval, pick left, right or middle button, and let it run.
 
+**Version 1.0.0** | Windows 10 and 11, 64-bit
 
------------------------------------------------------
-  HOW TO RUN
------------------------------------------------------
+## Download
 
-1. Double-click "Auto Clicker.exe".
-2. No installation is needed. No setup, no admin rights.
+Get the latest version from the Releases page:
 
-This app is self-contained. It does NOT require you to
-install .NET or any other runtime.
+**[Download XML's Auto Clicker](https://github.com/TheRealXML/XMLs-Auto-Clicker/releases/latest/download/XMLsAutoClickerSetup.exe)**
 
+The download is a single setup file, about 50 MB. It is self-contained, so you do
+not need to install .NET or any other runtime first.
 
------------------------------------------------------
-  WINDOWS SMARTSCREEN WARNING
------------------------------------------------------
+## Installing
 
-The first time you run the app, Windows may show a blue
-message saying "Windows protected your PC".
+1. Download `XMLsAutoClickerSetup.exe` from the link above.
+2. Run it. Windows will ask for permission to make changes to your device, because
+   the app installs into Program Files. Click **Yes**.
+3. Follow the setup wizard. The default install location is
+   `C:\Program Files\XMLsAutoClicker`, which is recommended.
+4. Optionally tick **Create a desktop shortcut** on the tasks page.
+5. Click **Install**, then **Finish**. Leave the "Launch XML's Auto Clicker" box
+   ticked if you want it to start straight away.
 
-This appears because the app is new and is not signed with
-an expensive commercial certificate. It does not mean the
-file is harmful.
+After installing, launch the app from the **Start menu** or the desktop shortcut.
 
-To run it anyway:
+## Uninstalling
 
-1. Click "More info".
-2. Click "Run anyway".
+1. Open **Settings > Apps > Installed apps**.
+2. Search for **XML's Auto Clicker**.
+3. Click the three dots next to it and choose **Uninstall**.
+4. Follow the uninstaller, then confirm the folder `C:\Program Files\XMLsAutoClicker`
+   is gone.
 
-You only need to do this once.
+You can also uninstall from the Start menu folder created during setup.
 
+## Windows SmartScreen warning
 
------------------------------------------------------
-  HOW TO USE
------------------------------------------------------
+This app is not signed with a commercial code signing certificate, so the first
+time you run the installer Windows may show **"Windows protected your PC"**.
 
-INTERVAL
-  Type how many milliseconds to wait between clicks.
-  1000 ms = 1 second. The label next to it shows the
-  equivalent clicks per second.
-  Minimum is 10 ms. Maximum is 60000 ms.
+To continue, click **More info**, then **Run anyway**.
 
-ACTION
-  * "Left mouse click" - clicks the left mouse button.
-  * "Press key" - presses a keyboard key instead.
-    Click "Set key", then press the key you want.
+This warning appears because the installer is unsigned, not because anything was
+detected. The full source code is in this repository, so you can read it or build
+it yourself if you prefer.
 
-START / STOP KEY
-  Click "Set hotkey", then press the key you want to use
-  to start and stop clicking. F6 is the default.
+Some antivirus engines also flag auto clickers by default, because they use the
+same Windows input APIs as macro and automation tools. If your antivirus
+quarantines the file, add an exclusion or build from source.
 
-  This hotkey works from ANY window, so you can start
-  clicking while another program is in focus.
+## Requirements
 
-STARTING AND STOPPING
-  Click the big Start button, or press your hotkey.
-  The button turns red while clicking is running.
+- Windows 10 or Windows 11
+- 64-bit processor
+- No .NET installation required (the build is self-contained)
+- Administrator rights are needed only to install and uninstall
 
-  Press the hotkey again, or click Stop, to finish.
+## What the app does and does not do
 
-The status line at the bottom tells you what is happening:
-Stopped, Running, or a message if something needs setting.
+- The app itself writes no files, no settings and no registry entries. Your
+  configuration is not saved between sessions.
+- It does not connect to the internet, phone home, or collect any data.
+- The **installer** does write to your PC, as any installer must: it copies files
+  into Program Files, creates Start menu and desktop shortcuts, and registers an
+  uninstall entry so the app appears in Settings > Apps.
 
+## Building from source
 
------------------------------------------------------
-  TIPS
------------------------------------------------------
+If you would rather not run a downloaded binary:
 
-* If you choose "Press key" but have not set a key yet,
-  the app will tell you to set one first.
-
-* If your hotkey does not work, another program may already
-  be using it. Choose a different key.
-
-* To click inside a program running as administrator, you
-  must also run this app as administrator.
-
-* Keep the interval above 10 ms. Very fast clicking can lag
-  slower programs or cause unintended double clicks.
-
-
------------------------------------------------------
-  REQUIREMENTS
------------------------------------------------------
-
-* Windows 10 or Windows 11 (64-bit)
-* No installation, no additional software, no account
-
-
------------------------------------------------------
-  UNINSTALLING
------------------------------------------------------
-
-There is nothing to uninstall. Delete the folder containing
-"Auto Clicker.exe" and it is gone. The app writes no files,
-no registry entries and no settings to your PC.
-
-
------------------------------------------------------
-  PRIVACY
------------------------------------------------------
-
-This app does not connect to the internet.
-It does not collect, store or send any data.
-It has no telemetry, no ads and no accounts.
-Everything happens locally on your computer.
-
-
------------------------------------------------------
-  PLEASE USE RESPONSIBLY
------------------------------------------------------
-
-This tool is intended for legitimate personal use, such as
-saving your hands from repetitive clicking in your own
-programs and games.
-
-Do not use it to break the rules of online games, websites
-or services, to bypass anti-cheat systems, or to automate
-anything you do not have permission to automate. You are
-responsible for how you use it.
-
-
------------------------------------------------------
-  TROUBLESHOOTING
------------------------------------------------------
-
-App will not open
-  Make sure you copied the whole file. If the download was
-  interrupted, download it again.
-
-Clicks are not registering
-  Try running the app as administrator. Some programs only
-  accept input from elevated apps.
-
-Hotkey does nothing
-  Another program is probably using that key. Set a
-  different hotkey.
-
-Antivirus flagged the file
-  This is a false positive caused by the app sending mouse
-  and keyboard input, which antivirus software watches
-  closely. You can submit the file to Microsoft at
-  https://www.microsoft.com/wdsi/filesubmission
-  if you want it checked.
-
-
------------------------------------------------------
-
-update readme for installer
-  Version 1.0.0
-  Made by XML
-=====================================================
+1. Install the .NET SDK from https://dotnet.microsoft.com/download
+2. Clone this repository.
+3. **Publish a self-contained build**:
